@@ -1,0 +1,38 @@
+// Daftar karya. pending:1 = disembunyikan di versi publik.
+// yt = id YouTube (end = detik berhenti). file = klip di assets/video.
+const WORKS = [
+  {t:"Joshua Knobe: Why Are We Drawn to Sad Art?",c:"Awaken Out of Context",y:2026,k:"trailers",r:"Trailer edit & motion graphics",yt:"17zzNiuTxjs",end:87,p:"joshua",f:1},
+  {t:"BYB Goes to Binus University",c:"KPK",y:2025,k:"motion",r:"Motion graphics",file:"byb-binus",f:1},
+  {t:"The Cost of Chasing Money: Haydn Botts",c:"Awaken Out of Context",y:2026,k:"trailers",r:"Trailer edit & motion graphics",yt:"8qNbgUgez_o",end:63,p:"haydn",f:1},
+  {t:"Lebih Dekat: Susi Pudjiastuti",c:"Suara Antikorupsi, KPK",y:2026,k:"long-form",r:"Video editing",yt:"hTzN8DyThkQ",f:1},
+  {t:"Ruang Literasi",c:"KPK",y:2026,k:"motion",r:"Logo animation",file:"literasi"},
+  {t:"Ed Latimore: Which Parts Will You Resurrect?",c:"Awaken Out of Context",y:2026,k:"trailers",r:"Trailer edit & motion graphics",yt:"dwmEtje6jIc",end:52,p:"ed"},
+  {t:"Halloween Movie Day",c:"ACFFEST x @america",y:2025,k:"motion",r:"Motion graphics",file:"halloween"},
+  {t:"BenarBenarAKSI: Aceh Tamiang",c:"Suara Antikorupsi, KPK",y:2026,k:"long-form",r:"Video editing",yt:"apGeYYmHSis"},
+  {t:"Mendadak PENSI",c:"KPK x Polarisasi Musikal",y:2025,k:"events",r:"Video editing",yt:"G7uHsE4m_qk"},
+  {t:"The Hardest HYROX I've Ever Done",c:"Awaken Out of Context",y:2026,k:"vlogs",r:"Vlog edit",yt:"hTLbzVYSJ8U"},
+  {t:"Blue Lagoon Snorkelling & The Masks We Wear",c:"Awaken Out of Context",y:2026,k:"vlogs",r:"Vlog edit",yt:"H5jQEpKp9Vg"},
+  {t:"Revisiting Gili T After 9 Years",c:"Awaken Out of Context",y:2026,k:"vlogs",r:"Vlog edit",yt:"Cor4vs31tFc"},
+  {t:"I Put a Doctor in My Car",c:"Awaken Out of Context",y:2026,k:"vlogs",r:"Vlog edit",yt:"Xr8zRk4l7fs"},
+  {t:"Lebih Dekat: Arief Kamarudin",c:"Suara Antikorupsi, KPK",y:2026,k:"long-form",r:"Video editing",yt:"I2ChDVV10ug"},
+  {t:"KPK Mengajar: Sekolah Pondok Domba",c:"Suara Antikorupsi, KPK",y:2026,k:"long-form",r:"Video editing",yt:"lexpuKZ3hTk"},
+  {t:"Suarakan Aja Dulu: Dari Gowes",c:"Suara Antikorupsi, KPK",y:2026,k:"long-form",r:"Video editing",yt:"HsqG2yAbnOk"},
+  {t:"Behind the Scenes: ACFFEST Awards Night",c:"Suara Antikorupsi, KPK",y:2026,k:"events",r:"Video editing",yt:"1l5olTsHQUc"},
+  {t:"Halte Setiabudi Integritas",c:"Suara Antikorupsi, KPK",y:2026,k:"events",r:"Video editing",yt:"YzH9b5i0onI"},
+  {t:"Matthew & Natasha",c:"Wedding film",y:2024,k:"weddings",r:"Video editing",file:"wedding-mn"},
+  {t:"D & J, Bali",c:"Wedding film",y:2023,k:"weddings",r:"Video editing",file:"wedding-dj"},
+  {t:"KPK x Ghost in the Cell",c:"KPK",y:2026,k:"motion",r:"Motion graphics",file:"gitc"},
+  {t:"Puncak Apresiasi ACFFEST & Pariwara",c:"KPK",y:2026,k:"motion",r:"Motion graphics",file:"puncak"},
+  {t:"Musikal SIDIK",c:"KPK",y:2026,k:"motion",r:"Motion graphics",file:"sidik"},
+  {t:"ACFFEST Movie Day",c:"ACFFEST, KPK",y:2025,k:"motion",r:"Motion graphics",file:"movieday",v:1},
+  {t:"Auditorium Safety Briefing",c:"ACLC KPK",y:2026,k:"motion",r:"3D & motion graphics",file:"safety"},
+  {t:"Negative List Gratifikasi (excerpt)",c:"ACLC KPK",y:2026,k:"motion",r:"E-learning motion graphics",file:"negativelist"},
+  {t:"ACFFEST Countdown H-1",c:"ACFFEST, KPK",y:2026,k:"reels",r:"Reel edit & motion",file:"countdown",v:1},
+  {t:"SDN Tublopo",c:"Suara Antikorupsi, KPK",y:2026,k:"reels",r:"Reel edit",file:"tublopo",v:1},
+  {t:"The Masks We Wear (Bali)",c:"Awaken Out of Context",y:2026,k:"reels",r:"Vertical trailer edit",file:"bluelagoon",v:1},
+  {t:"Gili Island",c:"Awaken Out of Context",y:2026,k:"reels",r:"Vertical trailer edit",file:"gili",v:1},
+  {t:"Tanhana Village",c:"Villa showcase",y:2026,k:"reels",r:"Vertical video edit",file:"tanhana",v:1},
+  {t:"The Chapter System",c:"Awaken Out of Context",y:2026,k:"reels",r:"Ad edit",file:"chapterad",v:1},
+];
+// Versi publik hanya menampilkan karya yang sudah oke. Draf lokal menampilkan semuanya.
+const DRAFT = location.protocol === "file:" || ["localhost","127.0.0.1"].includes(location.hostname);
