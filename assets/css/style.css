@@ -1932,3 +1932,5 @@ textarea.form-input::-webkit-resizer { display: none; }
 .avatar-photo { width: 80px; height: 80px; object-fit: cover; }
 @media (min-width: 580px) { .avatar-photo { width: 120px; height: 120px; } }
 @media (min-width: 1250px) { .avatar-photo { width: 150px; height: 150px; } }
+.form-actions { display: grid; gap: 15px; }
+@media (min-width: 580px) { .form-actions { grid-template-columns: 1fr 1fr; } .form-actions .form-btn { width: 100%; margin: 0; } }

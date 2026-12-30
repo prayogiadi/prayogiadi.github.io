@@ -88,9 +88,14 @@ function lang(l) {
 $("[data-lang]").addEventListener("click", () => lang(document.documentElement.lang === "en" ? "id" : "en"));
 try { if (localStorage.getItem("lang") === "id") lang("id"); } catch {}
 
-/* contact: opens the visitor's own email app */
+/* contact: opens WhatsApp or the visitor's own email app */
 $("[data-form]").addEventListener("submit", e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  location.href = `mailto:prayogiadip@gmail.com?subject=${encodeURIComponent("Project enquiry from " + f.get("fullname"))}&body=${encodeURIComponent(f.get("message") + "\n\n" + f.get("fullname"))}`;
+  const f = new FormData(e.target), name = f.get("fullname"), msg = f.get("message");
+  if (e.submitter?.value === "wa") {
+    const hi = document.documentElement.lang === "id" ? `Halo Prayogi, saya ${name}.` : `Hi Prayogi, I'm ${name}.`;
+    open(`https://wa.me/6282111178881?text=${encodeURIComponent(hi + "\n\n" + msg)}`, "_blank", "noopener");
+  } else {
+    location.href = `mailto:prayogiadip@gmail.com?subject=${encodeURIComponent("Project enquiry from " + name)}&body=${encodeURIComponent(msg + "\n\n" + name)}`;
+  }
 });
