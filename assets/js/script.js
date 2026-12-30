@@ -29,7 +29,7 @@ works.forEach(w => $("[data-project-list]").append(card(w)));
 works.filter(w => w.f).forEach(w => $("[data-featured]").append(card(w)));
 
 /* filters */
-const cats = ["all", ...["motion","trailers","reels","vlogs","long-form","events","weddings"].filter(c => works.some(w => w.k === c))];
+const cats = ["all", ...["commercials","motion","trailers","reels","vlogs","long-form","events","weddings","on-set / DIT"].filter(c => works.some(w => w.k === c))];
 cats.forEach((c, i) => {
   const li = document.createElement("li"); li.className = "filter-item";
   const b = document.createElement("button"); b.textContent = c; b.type = "button"; if (!i) b.className = "active";
